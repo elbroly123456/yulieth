@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICASTORE - Tienda de Hardware</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Rubik', sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+    color: #333;
+  }
+  header {
+    background: #0a63bb;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0; }
+  nav {
+    display: flex;
+    justify-content: center;
+    background: #141eb3;
+    padding: 10px 0;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+  }
+  nav a:hover { color: #37b8f7; }
+
+  /* Buscador */
+  .search-container {
+    text-align: center;
+    margin: 20px 0;
+  }
+  .search-container input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  /* Grid Categorías */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+  }
+  .category-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .category-item:hover { transform: translateY(-5px); }
+  .category-item img { width: 100%; height: 150px; object-fit: cover; }
+  .category-item h3 { margin: 10px 0; }
+
+  /* Productos */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .product-card h4 {
+    margin: 10px 0 5px;
+    color: #0a63bb;
+  }
+  .product-card p {
+    font-size: 14px;
+    color: #555;
+  }
+  .product-card .price {
+    color: #e60023;
+    font-weight: 600;
+    margin-top: 5px;
+  }
+  .product-card button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #0a63bb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .product-card button:hover { background: #37b8f7; }
+
+  /* Especificaciones */
+  .specs {
+    background: #e0f7ff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NICASTORE</h1>
+</header>
+
+<nav>
+  <a href="#">CATEGORÍAS</a>
+</nav>
+
+<!-- Buscador -->
+<div class="search-container">
+  <input type="text" id="search" placeholder="Buscar producto...">
+</div>
+
+<!-- Categorías -->
+<div class="categories">
+  <div class="category-item" data-category="componentes">
+    <img src="img/c-1.jpg" alt="Componentes Internos">
+    <h3>Componentes Internos</h3>
+  </div>
+  <div class="category-item" data-category="gpu">
+    <img src="img/c-2.jpg" alt="Tarjetas gráficas">
+    <h3>Tarjetas gráficas</h3>
+  </div>
+  <div class="category-item" data-category="refrigeracion">
+    <img src="img/c-3.jpg" alt="Refrigeración & UPS">
+    <h3>Refrigeración & UPS</h3>
+  </div>
+  <div class="category-item" data-category="perifericos">
+    <img src="img/c-4.jpg" alt="Periféricos y Accesorios">
+    <h3>Periféricos y Accesorios</h3>
+  </div>
+</div>
+
+<!-- Productos -->
+<div class="products" id="product-list">
+  <div class="product-card" data-name="RTX 5060 Ti" data-category="gpu">
+    <img src="https://m.media-amazon.com/images/I/818JWCrFAKL._AC_UY327_FMwebp_QL65_.jpg" alt="RTX 5060 Ti">
+    <h4>ZOTAC GeForce RTX 5060 Ti 8GB</h4>
+    <p class="price">25,500</p>
+    <div class="specs">
+      <p>Memoria: 8GB GDDR7</p>
+      <p>PCIe 5.0</p>
+      <p>DLSS 4, Ray Tracing</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+  <div class="product-card" data-name="SSD 1TB" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71ZnK38jZzL._AC_UY327_FMwebp_QL65_.jpg" alt="SSD 1TB">
+    <h4>Kingston SSD 1TB NVMe</h4>
+    <p class="price">3,200.00</p>
+    <div class="specs">
+      <p>Velocidad: 3500 MB/s</p>
+      <p>Interfaz: NVMe PCIe 3.0</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+  <div class="product-card" data-name="Mouse Gamer" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/8189uwDnMkL._AC_UY327_FMwebp_QL65_.jpg" alt="Mouse Gamer">
+    <h4>Razer DeathAdder V3</h4>
+    <p class="price">1950.00</p>
+    <div class="specs">
+      <p>Sensor óptico 26K DPI</p>
+      <p>Iluminación RGB</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+  <div class="product-card" data-name="Cooler Master" data-category="refrigeracion">
+    <img src="https://m.media-amazon.com/images/I/61RaElxIwnL._AC_UY327_FMwebp_QL65_.jpg" alt="Cooler Master">
+    <h4>Cooler Master Hyper 212 RGB</h4>
+    <p class="price">2,20.00</p>
+    <div class="specs">
+      <p>Disipador de CPU</p>
+      <p>Ventilador RGB incluido</p>
+    </div>
+    <button>Agregar al carrito</button>
+</div>
+
+  <!-- Productos -->
+<div class="products" id="product-list">
+
+  <!-- 2 -->
+  <div class="product-card" data-name="RTX 4090" data-category="gpu">
+    <img src="https://m.media-amazon.com/images/I/71tduSp8ooL._AC_UY327_FMwebp_QL65_.jpg" alt="RTX 4090">
+    <h4>MSI GeForce RTX 4090 12GB</h4>
+    <p class="price">C$20,000</p>
+    <div class="specs">
+      <p>Memoria: 12GB GDDR6X</p>
+      <p>PCIe 5.0</p>
+      <p>DLSS 3, Ray Tracing</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 3 -->
+  <div class="product-card" data-name="RX 7800 XT" data-category="gpu">
+    <img src="https://m.media-amazon.com/images/I/71WxRgfmlrL._AC_UY327_FMwebp_QL65_.jpg" alt="RX 7800 XT">
+    <h4>AMD Radeon RX 7800 XT 16GB</h4>
+    <p class="price">C$6,000</p>
+    <div class="specs">
+      <p>Memoria: 16GB GDDR6</p>
+      <p>PCIe 4.0</p>
+      <p>FSR 3, Ray Tracing</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 4 -->
+  <div class="product-card" data-name="SSD 1TB" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71ZnK38jZzL._AC_UY327_FMwebp_QL65_.jpg" alt="SSD 1TB">
+    <h4>Kingston NV2 SSD 1TB NVMe</h4>
+    <p class="price">C$8,500</p>
+    <div class="specs">
+      <p>Velocidad: 3500 MB/s</p>
+      <p>Interfaz: NVMe PCIe 4.0</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 5 -->
+  <div class="product-card" data-name="SSD 2TB" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71OWtcxKgvL._AC_UY327_FMwebp_QL65_.jpg" alt="SSD 2TB">
+    <h4>Samsung 990 Pro SSD 2TB</h4>
+    <p class="price">C$4,400</p>
+    <div class="specs">
+      <p>Velocidad: 7450 MB/s</p>
+      <p>NVMe PCIe 4.0</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 6 -->
+  <div class="product-card" data-name="RAM 16GB" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/61fJwCBAX6L._AC_UY327_FMwebp_QL65_.jpg" alt="RAM 16GB">
+    <h4>Corsair Vengeance DDR5 32GB</h4>
+    <p class="price">C$2,400</p>
+    <div class="specs">
+      <p>Frecuencia: 5600 MHz</p>
+      <p>CL36</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 7 -->
+  <div class="product-card" data-name="RAM 32GB" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71DiVTefKBL._AC_UY327_FMwebp_QL65_.jpg" alt="RAM 32GB">
+    <h4>G.Skill Trident Z5 RGB DDR5 32GB</h4>
+    <p class="price">C$3,050</p>
+    <div class="specs">
+      <p>Frecuencia: 6000 MHz</p>
+      <p>CL36, RGB</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 8 -->
+  <div class="product-card" data-name="Fuente 850W" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71b3DFHWd7L._AC_UY327_FMwebp_QL65_.jpg" alt="Fuente 850W">
+    <h4>EVGA SuperNOVA 850W Gold</h4>
+    <p class="price">C$8,875</p>
+    <div class="specs">
+      <p>Certificación: 80+ Gold</p>
+      <p>Modular, ATX 3.0</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 9 -->
+  <div class="product-card" data-name="Refrigeración Líquida" data-category="refrigeracion">
+    <img src="https://m.media-amazon.com/images/I/41Yat2-orIL._AC_UY327_FMwebp_QL65_.jpg" alt="Refrigeración Líquida">
+    <h4>NZXT Kraken X73 RGB</h4>
+    <p class="price">C$4,270</p>
+    <div class="specs">
+      <p>Radiador 360mm</p>
+      <p>Compatible con Intel/AMD</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 10 -->
+  <div class="product-card" data-name="Cooler Master" data-category="refrigeracion">
+    <img src="https://m.media-amazon.com/images/I/61RaElxIwnL._AC_UY327_FMwebp_QL65_.jpg" alt="Cooler Master">
+    <h4>Cooler Master Hyper 212 RGB</h4>
+    <p class="price">C$2,650</p>
+    <div class="specs">
+      <p>Disipador de CPU</p>
+      <p>Ventilador RGB incluido</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 11 -->
+  <div class="product-card" data-name="Teclado Mecánico" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/51A07xxeJuL._AC_UY327_FMwebp_QL65_.jpg" alt="Teclado Mecánico">
+    <h4>Logitech G Pro X</h4>
+    <p class="price">C$3,500</p>
+    <div class="specs">
+      <p>Interruptores intercambiables</p>
+      <p>Iluminación RGB</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 12 -->
+  <div class="product-card" data-name="Mouse Gamer" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/61LI6E0sJwL._AC_UY327_FMwebp_QL65_.jpg" alt="Mouse Gamer">
+    <h4>Razer DeathAdder V3</h4>
+    <p class="price">C$3,525</p>
+    <div class="specs">
+      <p>Sensor óptico 26K DPI</p>
+      <p>Iluminación RGB</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 13 -->
+  <div class="product-card" data-name="Auriculares" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/71tJLLp+x+L._AC_UY327_FMwebp_QL65_.jpg" alt="Auriculares">
+    <h4>SteelSeries Arctis 7</h4>
+    <p class="price">C$10,875</p>
+    <div class="specs">
+      <p>Sonido envolvente 7.1</p>
+      <p>Conexión inalámbrica</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 14 -->
+  <div class="product-card" data-name="Monitor 27 pulgadas" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/71awxc1RPRL._AC_UY327_FMwebp_QL65_.jpg" alt="Monitor 27">
+    <h4>ASUS TUF Gaming 27” 2K 165Hz</h4>
+    <p class="price">C$7,840</p>
+    <div class="specs">
+      <p>Resolución 2560x1440</p>
+      <p>Tiempo de respuesta 1ms</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 15 -->
+  <div class="product-card" data-name="Monitor UltraWide" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/61c3ChJVf2L._AC_UY327_FMwebp_QL65_.jpg" alt="Monitor UltraWide">
+    <h4>LG UltraGear 34” Curvo 165Hz</h4>
+    <p class="price">C$13,760</p>
+    <div class="specs">
+      <p>Resolución 3440x1440</p>
+      <p>Tiempo de respuesta 1ms</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 16 -->
+  <div class="product-card" data-name="Gabinete ATX" data-category="componentes">
+    <img src="https://m.media-amazon.com/images/I/71MEZslAjQL._AC_UY327_FMwebp_QL65_.jpg" alt="Gabinete ATX">
+    <h4>Lian Li Lancool II Mesh</h4>
+    <p class="price">C$2,955</p>
+    <div class="specs">
+      <p>ATX Mid Tower</p>
+      <p>Ventilación optimizada</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 17 -->
+  <div class="product-card" data-name="Router WiFi 6" data-category="redes">
+    <img src="https://m.media-amazon.com/images/I/51f9SqhgkpL._AC_UY327_FMwebp_QL65_.jpg" alt="Router WiFi 6">
+    <h4>TP-Link Archer AX6000</h4>
+    <p class="price">C$4,270</p>
+    <div class="specs">
+      <p>WiFi 6, 8 antenas</p>
+      <p>Velocidad hasta 6Gbps</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 18 -->
+  <div class="product-card" data-name="Silla Gamer" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/8115b8feFbL._AC_UL480_FMwebp_QL65_.jpg" alt="Silla Gamer">
+    <h4>Cougar Armor One</h4>
+    <p class="price">C$6,100</p>
+    <div class="specs">
+      <p>Diseño ergonómico</p>
+      <p>Reposabrazos 4D</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 19 -->
+  <div class="product-card" data-name="Webcam HD" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/71SAamTGWQL._AC_UY327_FMwebp_QL65_.jpg" alt="Webcam HD">
+    <h4>Logitech StreamCam</h4>
+    <p class="price">C$5,310</p>
+    <div class="specs">
+      <p>1080p 60FPS</p>
+      <p>Micrófono dual integrado</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+  <!-- 20 -->
+  <div class="product-card" data-name="Microfono USB" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/61oeY1zn4iL._AC_UL480_FMwebp_QL65_.jpg" alt="Micrófono USB">
+    <h4>Blue Yeti X</h4>
+    <p class="price">C$3,790</p>
+    <div class="specs">
+      <p>Patrones múltiples</p>
+      <p>Iluminación LED</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+    <!-- 20 -->
+  <div class="product-card" data-name="Microfono USB" data-category="perifericos">
+    <img src="https://m.media-amazon.com/images/I/61My4F2-XUL._AC_UY327_FMwebp_QL65_.jpg" alt="procesador">
+    <h4>intel i9 13th</h4>
+    <p class="price">C$13,578</p>
+    <div class="specs">
+      <p>Hasta 24 nucleos</p>
+      <p>Velocidad de 5.8 GHz</p>
+    </div>
+    <button>Agregar al carrito</button>
+  </div>
+
+</div>
+
+<script>
+  // Buscador
+  const searchInput = document.getElementById('search');
+  const products = document.querySelectorAll('.product-card');
+
+  searchInput.addEventListener('input', () => {
+    const filter = searchInput.value.toLowerCase();
+    products.forEach(product => {
+      const name = product.dataset.name.toLowerCase();
+      if(name.includes(filter)){
+        product.style.display = 'block';
+      } else {
+        product.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

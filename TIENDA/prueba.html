@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros — NICASTORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Rubik", sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== Encabezado ===== */
+    .header-section {
+      background: linear-gradient(135deg, #0a63bb, #37b8f7);
+      color: #fff;
+      padding: 120px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-section h1 {
+      font-size: 56px;
+      margin: 0;
+      animation: fadeInDown 1s ease forwards;
+    }
+    .header-section h2 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-top: 15px;
+      color: #e0f0ff;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+    @keyframes fadeInDown {0% {opacity:0; transform:translateY(-50px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes fadeInUp {0% {opacity:0; transform:translateY(50px);}100%{opacity:1;transform:translateY(0);}}
+
+    /* ===== Secciones ===== */
+    .section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 0.8s all ease-out;
+    }
+    .section.show { opacity: 1; transform: translateY(0); }
+    .section h2 {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #0a63bb;
+      position: relative;
+    }
+    .section h2::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: #37b8f7;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+    .section .text {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: #555;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ===== Grid ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    /* ===== Tarjetas ===== */
+    .card {
+      background: linear-gradient(135deg, #37b8f7, #0a63bb);
+      color: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .card p {
+      color: #e0f0ff;
+      font-size: 16px;
+    }
+
+    /* ===== Valores ===== */
+    .values { background: #e0f7ff; }
+
+    /* ===== Equipo ===== */
+    .team { margin-top: 60px; text-align: center; }
+    .team h3 { font-size: 32px; color: #0a63bb; margin-bottom: 30px; }
+    .team-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .member {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+      position: relative;
+    }
+    .member img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .member:hover img { transform: scale(1.1); }
+    .member .info {
+      padding: 20px;
+      text-align: center;
+    }
+    .member .info h4 { margin: 0; font-size: 20px; color: #0a63bb; }
+    .member .info p { margin: 5px 0 0; color: #555; font-size: 14px; }
+    .member button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #37b8f7;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .member button:hover { background: #0a63bb; }
+
+    /* ===== Animación de fondo en tarjetas ===== */
+    .card::before, .member::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: all 0.5s;
+    }
+    .card:hover::before, .member:hover::before { opacity: 1; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header-section">
+    <h1>Nosotros</h1>
+    <h2>Descubre NICASTORE: Tecnología, pasión y compromiso</h2>
+  </div>
+
+  <!-- Misión -->
+  <div class="section">
+    <h2>Misión</h2>
+    <div class="text">
+      Brindar a nuestros clientes equipos y componentes de hardware de la más alta calidad, con precios competitivos y asesoría experta adaptada a cada necesidad.
+    </div>
+  </div>
+
+  <!-- Visión -->
+  <div class="section values">
+    <h2>Visión</h2>
+    <div class="text">
+      Ser la empresa líder en hardware para PC, reconocida por innovación, calidad y atención personalizada.
+    </div>
+  </div>
+
+  <!-- Quiénes somos -->
+  <div class="section">
+    <h2>Quiénes Somos</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Nuestra Historia</h3>
+        <p>NICASTORE nace para innovar en Nicaragua</p>
+      </div>
+      <div class="card">
+        <h3>Nuestro Compromiso</h3>
+        <p>Asesoría experta, garantía, soporte y productos confiables que respaldan cada compra de nuestros clientes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Valores -->
+  <div class="section values">
+    <h2>Valores</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Calidad</h3>
+        <p>Trabajamos con marcas reconocidas para garantizar rendimiento y durabilidad.</p>
+      </div>
+      <div class="card">
+        <h3>Transparencia</h3>
+        <p>Precios claros y comunicación abierta con nuestros clientes.</p>
+      </div>
+      <div class="card">
+        <h3>Innovación</h3>
+        <p>Actualizamos nuestro catálogo constantemente para ofrecer lo último en hardware.</p>
+      </div>
+      <div class="card">
+        <h3>Servicio</h3>
+        <p>Soporte, garantías y atención personalizada antes, durante y después de la compra.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ===== JavaScript ===== -->
+  <script>
+    // Animación de scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
